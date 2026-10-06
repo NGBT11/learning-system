@@ -1,0 +1,12 @@
+# Артефакты работы в сессии: образцы выгрузок Excel
+/sample-exports/
+
+# Архивы для переноса проекта — это копия содержимого, в репозитории ей не место
+/*.rar
+/*.zip
+/*.7z
+/*.tar.gz
+
+# Остальное игнорируется внутри самих проектов:
+#   learning-system/.gitignore           — .env, /vendor, /public/storage, кэш
+#   learning-system-frontend/.gitignore  — node_modules, dist
