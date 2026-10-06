@@ -1,5 +1,43 @@
-# Vue 3 + Vite
+# Фронтенд: интерфейс системы учёта обучения
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Одностраничное приложение на Vue 3 + Vite. Полное описание проекта — в
+[корневом README](../README.md), развёртывание — в [SETUP.md](../learning-system/SETUP.md).
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Интерфейс откроется на <http://localhost:5173>. Бэкенд должен быть запущен
+на <http://127.0.0.1:8000> — иначе экраны останутся пустыми из-за ошибок запросов.
+
+## Адрес API
+
+Задан в `src/api/client.js`:
+
+```js
+baseURL: 'http://127.0.0.1:8000/api'
+```
+
+Если бэкенд работает на другом хосте или порту — править здесь. Токен авторизации
+подставляется автоматически из `localStorage`; при ответе `401` пользователь
+перенаправляется на страницу входа.
+
+## Сборка
+
+```bash
+npm run build      # статика в dist/
+npm run preview    # локальный просмотр собранной версии
+```
+
+## Состав
+
+| Путь | Назначение |
+|---|---|
+| `src/views/` | Экраны: вход, уведомления о повторном обучении, организации, сотрудники, программы, группы |
+| `src/components/AppLayout.vue` | Общий каркас с навигацией |
+| `src/router/index.js` | Маршруты и защита страниц (без токена — на вход) |
+| `src/api/client.js` | axios: базовый адрес, токен, обработка `401` |
+| `src/utils/downloadExcel.js` | Скачивание выгрузок Excel через Blob, без перезагрузки страницы |
