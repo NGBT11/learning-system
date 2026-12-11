@@ -1,9 +1,9 @@
 <template>
-  <div class="min-h-screen bg-gray-100 p-8">
-    <div class="max-w-7xl mx-auto">
+  <div class="min-h-[calc(100vh-4rem)] bg-gray-100 p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-screen-2xl mx-auto">
       <!-- Заголовок -->
-      <div class="mb-6 flex justify-between items-center">
-        <h1 class="text-3xl font-bold text-gray-800">🔔 Уведомления о повторном обучении</h1>
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">🔔 Уведомления о повторном обучении</h1>
         <div class="flex gap-3">
           <button 
             @click="exportToExcel"
@@ -11,12 +11,6 @@
             class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition disabled:opacity-50"
           >
             {{ isExporting ? '⏳ Подготовка...' : '📊 Экспорт в Excel' }}
-          </button>
-          <button 
-            @click="logout" 
-            class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-          >
-            Выйти
           </button>
         </div>
       </div>
@@ -38,7 +32,7 @@
       </div>
 
       <!-- Таблица уведомлений -->
-      <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="bg-white rounded-xl shadow-sm ring-1 ring-gray-200 overflow-hidden">
         <div v-if="loading" class="p-8 text-center">
           <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
           <p class="mt-2 text-gray-600">Загрузка...</p>
@@ -49,28 +43,28 @@
           <p class="text-sm mt-2">Все сотрудники вовремя прошли обучение!</p>
         </div>
 
-        <table v-else class="min-w-full divide-y divide-gray-200">
+        <div v-else class="overflow-x-auto"><table class="w-full min-w-[1180px] divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Сотрудник
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Организация
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Программа
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Последнее обучение
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Следующее обучение
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Дней осталось
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 Статус
               </th>
             </tr>
@@ -116,7 +110,7 @@
               </td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
 
         <!-- Пагинация -->
         <div v-if="notifications.length > 0 && pagination.last_page > 1" class="px-6 py-4 border-t border-gray-200 flex justify-center gap-2">
